@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - StyleAI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="auth-buttons"></div>
+                <h1><a href="/index.html">StyleAI</a></h1>
+                <a href="/settings.html" class="settings-header-btn" title="Settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </a>
+            </div>
+            <p>My Account</p>
+        </header>
+
+        <div class="settings-section">
+            <div class="settings-card">
+                <h2>Account Information</h2>
+                <div id="accountInfo" class="account-info">
+                    <div class="account-avatar-section">
+                        <div class="account-avatar" id="accountAvatar">
+                            <span id="avatarInitial">?</span>
+                        </div>
+                        <div class="account-details">
+                            <h3 id="accountUsername">Loading...</h3>
+                            <p id="accountEmail" class="account-email">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2>Change Password</h2>
+                <div class="setting-item">
+                    <form id="changePasswordForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" name="currentPassword" required placeholder="Current password">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" name="newPassword" required placeholder="Enter new password" minlength="6">
+                            <small class="form-hint">Must be at least 6 characters</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Confirm New Password</label>
+                            <input type="password" id="confirmNewPassword" name="confirmNewPassword" required placeholder="Confirm new password">
+                        </div>
+                        <button type="submit" class="auth-submit-btn">Change Password</button>
+                        <div class="error" id="passwordError" style="display: none;"></div>
+                        <div class="success" id="passwordSuccess" style="display: none;"></div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2>Account Actions</h2>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Logout</label>
+                        <span class="setting-description">Sign out of your account</span>
+                    </div>
+                    <button id="logoutBtn" class="danger-btn">Logout</button>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Delete Account</label>
+                        <span class="setting-description">Permanently delete your account&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                    </div>
+                    <button id="deleteAccountBtn" class="danger-btn">Delete Account</button>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <a href="/settings.html" class="back-btn">Back to Settings</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/about.html">About</a>
+                <a href="/privacy.html">Privacy Policy</a>
+                <a href="/terms.html">Terms of Service</a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 Diego Lomelin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="auth-utils.js"></script>
+    <script>
+        // Load account information
+        async function loadAccountInfo() {
+            const user = await window.authUtils.getCurrentUser();
+            if (!user) {
+                // Not logged in, redirect to login
+                window.location.href = '/login.html';
+                return;
+            }
+
+            // Update account info
+            document.getElementById('accountUsername').textContent = user.username;
+            document.getElementById('accountEmail').textContent = user.email;
+            document.getElementById('avatarInitial').textContent = user.username.charAt(0).toUpperCase();
+        }
+
+        // Change password form handler
+        const changePasswordForm = document.getElementById('changePasswordForm');
+        if (changePasswordForm) {
+            changePasswordForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const passwordError = document.getElementById('passwordError');
+                const passwordSuccess = document.getElementById('passwordSuccess');
+                
+                passwordError.style.display = 'none';
+                passwordSuccess.style.display = 'none';
+
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+
+                if (newPassword.length < 6) {
+                    passwordError.textContent = 'Password must be at least 6 characters long';
+                    passwordError.style.display = 'block';
+                    return;
+                }
+
+                if (newPassword !== confirmNewPassword) {
+                    passwordError.textContent = 'New passwords do not match';
+                    passwordError.style.display = 'block';
+                    return;
+                }
+
+                const submitBtn = changePasswordForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Changing password...';
+
+                try {
+                    const token = window.authUtils.getAuthToken();
+                    const response = await fetch('/api/auth/change-password', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            currentPassword,
+                            newPassword
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Failed to change password');
+                    }
+
+                    passwordSuccess.textContent = 'Password changed successfully!';
+                    passwordSuccess.style.display = 'block';
+                    changePasswordForm.reset();
+
+                } catch (error) {
+                    console.error('Change password error:', error);
+                    passwordError.textContent = error.message || 'Failed to change password. Please try again.';
+                    passwordError.style.display = 'block';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+        }
+
+        // Logout button
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', () => {
+                // Confirmation is handled inside authUtils.logout()
+                window.authUtils.logout();
+            });
+        }
+
+        // Delete account button
+        const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+        if (deleteAccountBtn) {
+            deleteAccountBtn.addEventListener('click', async () => {
+                const confirmed = confirm('Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently deleted.');
+                if (!confirmed) return;
+
+                const doubleConfirm = prompt('Type "DELETE" to confirm account deletion:');
+                if (doubleConfirm !== 'DELETE') {
+                    alert('Account deletion cancelled.');
+                    return;
+                }
+
+                deleteAccountBtn.disabled = true;
+                deleteAccountBtn.textContent = 'Deleting account...';
+
+                try {
+                    const token = window.authUtils.getAuthToken();
+                    const response = await fetch('/api/auth/delete-account', {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.error || 'Failed to delete account');
+                    }
+
+                    alert('Your account has been deleted successfully.');
+                    window.authUtils.logout();
+
+                } catch (error) {
+                    console.error('Delete account error:', error);
+                    alert(error.message || 'Failed to delete account. Please try again.');
+                } finally {
+                    deleteAccountBtn.disabled = false;
+                    deleteAccountBtn.textContent = 'Delete Account';
+                }
+            });
+        }
+
+        // Load account info on page load
+        loadAccountInfo();
+    </script>
+</body>
+</html>
+

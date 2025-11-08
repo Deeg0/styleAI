@@ -3,17 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Clothing Scanner - Gemini</title>
+    <title>StyleAI - Outfit Analyzer</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>ClothAI</h1>
-            <p>Upload an image of clothing to get product name and price</p>
+            <div class="header-content">
+                <div class="auth-buttons">
+                    <a href="/login.html" class="login-header-btn" title="Login">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                            <polyline points="10 17 15 12 10 7"></polyline>
+                            <line x1="15" y1="12" x2="3" y2="12"></line>
+                        </svg>
+                        <span class="login-btn-text">Login</span>
+                    </a>
+                    <a href="/signup.html" class="signup-header-btn" title="Sign Up">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <line x1="19" y1="8" x2="19" y2="14"></line>
+                            <line x1="22" y1="11" x2="16" y2="11"></line>
+                        </svg>
+                        <span class="signup-btn-text">Sign Up</span>
+                    </a>
+                </div>
+                <h1><a href="/index.html">StyleAI</a></h1>
+                <a href="/settings.html" class="settings-header-btn" title="Settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </a>
+            </div>
+            <p>Upload a photo of yourself to analyze your outfit, get style score, and fit recommendations</p>
         </header>
 
-        <div class="upload-section">
+        <div class="mode-selector">
+            <button id="singleModeBtn" class="mode-btn active">Single Analysis</button>
+            <button id="compareModeBtn" class="mode-btn">Compare Outfits</button>
+        </div>
+
+        <div class="upload-section" id="singleUploadSection">
             <div class="upload-area" id="uploadArea">
                 <input type="file" id="imageInput" accept="image/*" hidden>
                 <div class="upload-content">
@@ -26,53 +58,156 @@
                     <span>PNG, JPG, GIF up to 10MB</span>
                 </div>
             </div>
-            <button id="analyzeBtn" class="analyze-btn" disabled>Analyze Clothing</button>
+            <button id="analyzeBtn" class="analyze-btn" disabled>Analyze Outfit</button>
+        </div>
+
+        <div class="compare-section" id="compareSection" style="display: none;">
+            <div class="compare-uploads">
+                <div class="compare-upload-item">
+                    <h3>Outfit 1</h3>
+                    <div class="upload-area compare-upload-area" id="uploadArea1">
+                        <input type="file" id="imageInput1" accept="image/*" hidden>
+                        <div class="upload-content">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>Upload Outfit 1</p>
+                        </div>
+                    </div>
+                    <div class="preview-image-container compare-preview" id="preview1" style="display: none;">
+                        <img id="previewImage1" src="" alt="Preview 1">
+                        <button class="remove-image-btn" onclick="removeCompareImage(1)" title="Remove image">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="compare-upload-item">
+                    <h3>Outfit 2</h3>
+                    <div class="upload-area compare-upload-area" id="uploadArea2">
+                        <input type="file" id="imageInput2" accept="image/*" hidden>
+                        <div class="upload-content">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>Upload Outfit 2</p>
+                        </div>
+                    </div>
+                    <div class="preview-image-container compare-preview" id="preview2" style="display: none;">
+                        <img id="previewImage2" src="" alt="Preview 2">
+                        <button class="remove-image-btn" onclick="removeCompareImage(2)" title="Remove image">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button id="compareBtn" class="analyze-btn" disabled>Compare Outfits</button>
         </div>
 
         <div class="preview-section" id="previewSection" style="display: none;">
             <h3>Image Preview</h3>
-            <img id="previewImage" src="" alt="Preview">
+            <div class="preview-image-container">
+                <img id="previewImage" src="" alt="Preview">
+                <button class="remove-image-btn" id="removeImageBtn" onclick="removeImage()" title="Remove image">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
 
         <div class="loading" id="loading" style="display: none;">
-            <div class="spinner"></div>
-            <p>Analyzing image with AI...</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+                <div class="progress-percentage" id="progressPercentage">0%</div>
+            </div>
+            <p>Analyzing your outfit with AI...</p>
         </div>
 
         <div class="results-section" id="resultsSection" style="display: none;">
-            <h2>Analysis Results</h2>
-            <div class="result-card">
-                <div class="result-item">
-                    <span class="label">Product Name:</span>
-                    <span class="value" id="productName">-</span>
-                </div>
-                <div class="result-item highlight">
-                    <span class="label">Price:</span>
-                    <span class="value" id="price">-</span>
-                </div>
-                <div class="result-item">
-                    <span class="label">Brand:</span>
-                    <span class="value" id="brand">-</span>
-                </div>
-                <div class="result-item">
-                    <span class="label">Category:</span>
-                    <span class="value" id="category">-</span>
-                </div>
-                <div class="result-item">
-                    <span class="label">Color:</span>
-                    <span class="value" id="color">-</span>
-                </div>
-                <div class="result-item">
-                    <span class="label">Description:</span>
-                    <span class="value" id="description">-</span>
+            <h2>Outfit Analysis</h2>
+            
+            <!-- Style Score -->
+            <div class="style-score-card">
+                <div class="style-score-label">Style Score</div>
+                <div class="style-score-value" id="styleScore">-</div>
+                <div class="style-score-bar">
+                    <div class="style-score-fill" id="styleScoreFill"></div>
                 </div>
             </div>
-            <button class="reset-btn" onclick="resetForm()">Analyze Another Item</button>
+
+            <!-- Color Match Score -->
+            <div class="color-match-card" id="colorMatchCard" style="display: none;">
+                <div class="color-match-label">Color Matching Score</div>
+                <div class="color-match-value" id="colorMatchScore">-</div>
+                <div class="color-match-bar">
+                    <div class="color-match-fill" id="colorMatchFill"></div>
+                </div>
+                <div class="color-match-description" id="colorMatchDescription"></div>
+            </div>
+
+            <!-- Clothing Items -->
+            <div class="clothing-items-section">
+                <h3>Clothing Items</h3>
+                <div class="clothing-items-list" id="clothingItemsList"></div>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="recommendations-section">
+                <h3>Style Recommendations</h3>
+                <ul class="recommendations-list" id="recommendationsList"></ul>
+            </div>
+
+            <button class="reset-btn" onclick="resetForm()">Analyze Another Outfit</button>
+        </div>
+
+        <div class="compare-results-section" id="compareResultsSection" style="display: none;">
+            <h2>Outfit Comparison</h2>
+            <div class="compare-results-grid">
+                <div class="compare-result-item">
+                    <h3>Outfit 1</h3>
+                    <div class="compare-result-content" id="compareResult1"></div>
+                </div>
+                <div class="compare-result-item">
+                    <h3>Outfit 2</h3>
+                    <div class="compare-result-content" id="compareResult2"></div>
+                </div>
+            </div>
+            <div class="compare-summary" id="compareSummary"></div>
+            <button class="reset-btn" onclick="resetForm()">Compare Another Outfit</button>
         </div>
 
         <div class="error" id="error" style="display: none;"></div>
     </div>
 
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/about.html">About</a>
+                <a href="/privacy.html">Privacy Policy</a>
+                <a href="/terms.html">Terms of Service</a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 Diego Lomelin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="preferences.js"></script>
+    <script src="auth-utils.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

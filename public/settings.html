@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - StyleAI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="auth-buttons"></div>
+                <h1><a href="/index.html">StyleAI</a></h1>
+                <a href="/settings.html" class="settings-header-btn" title="Settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </a>
+            </div>
+            <p>Settings</p>
+        </header>
+
+        <div class="settings-section">
+            <div class="settings-navigation">
+                <h2>Settings Categories</h2>
+                <div class="settings-grid">
+                    <a href="/settings-account.html" class="settings-card-link" id="myAccountCard">
+                        <div class="settings-nav-card">
+                            <div class="settings-nav-icon">👤</div>
+                            <h3>My Account</h3>
+                            <p>Manage your account, password, and profile settings</p>
+                        </div>
+                    </a>
+                    <a href="/settings-analysis.html" class="settings-card-link">
+                        <div class="settings-nav-card">
+                            <div class="settings-nav-icon">📊</div>
+                            <h3>Analysis Preferences</h3>
+                            <p>Customize scoring strictness, focus areas, and recommendations</p>
+                        </div>
+                    </a>
+                    <a href="/settings-privacy.html" class="settings-card-link">
+                        <div class="settings-nav-card">
+                            <div class="settings-nav-icon">🔒</div>
+                            <h3>Privacy & Data</h3>
+                            <p>Manage your data, history, and privacy preferences</p>
+                        </div>
+                    </a>
+                    <a href="/settings-display.html" class="settings-card-link">
+                        <div class="settings-nav-card">
+                            <div class="settings-nav-icon">🎨</div>
+                            <h3>Display Options</h3>
+                            <p>Control what you see and how it's displayed</p>
+                        </div>
+                    </a>
+                    <a href="/settings-advanced.html" class="settings-card-link">
+                        <div class="settings-nav-card">
+                            <div class="settings-nav-icon">⚙️</div>
+                            <h3>Advanced</h3>
+                            <p>API settings, debug mode, and reset options</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <a href="/index.html" class="back-btn">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/about.html">About</a>
+                <a href="/privacy.html">Privacy Policy</a>
+                <a href="/terms.html">Terms of Service</a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 Diego Lomelin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        /* Hide My Account card by default - only show when authenticated */
+        #myAccountCard {
+            display: none !important;
+        }
+        #myAccountCard.authenticated {
+            display: block !important;
+        }
+    </style>
+    <script src="theme.js"></script>
+    <script src="auth-utils.js"></script>
+    <script>
+        // Immediately hide the card on page load
+        (function() {
+            const myAccountCard = document.getElementById('myAccountCard');
+            if (myAccountCard) {
+                myAccountCard.style.display = 'none';
+            }
+        })();
+
+        // Show/hide My Account section based on authentication status
+        async function updateAccountSectionVisibility() {
+            const myAccountCard = document.getElementById('myAccountCard');
+            if (!myAccountCard) return;
+
+            try {
+                // Check if user is authenticated by getting current user
+                const user = await window.authUtils.getCurrentUser();
+                if (user && user.id) {
+                    // User is logged in - show the card
+                    myAccountCard.classList.add('authenticated');
+                } else {
+                    // User is not logged in - hide the card
+                    myAccountCard.classList.remove('authenticated');
+                }
+            } catch (error) {
+                // If there's an error checking auth, hide the card
+                console.error('Error checking authentication:', error);
+                myAccountCard.classList.remove('authenticated');
+            }
+        }
+
+        // Wait for auth-utils to load, then update visibility
+        function initAccountSectionVisibility() {
+            if (window.authUtils && window.authUtils.getCurrentUser) {
+                updateAccountSectionVisibility();
+            } else {
+                // Retry if auth-utils hasn't loaded yet
+                setTimeout(initAccountSectionVisibility, 50);
+            }
+        }
+
+        // Initialize on page load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAccountSectionVisibility);
+        } else {
+            initAccountSectionVisibility();
+        }
+
+        // Also update when auth state might change (e.g., after login/logout)
+        // Check periodically for auth state changes
+        let lastAuthState = null;
+        setInterval(async () => {
+            if (window.authUtils && window.authUtils.getCurrentUser) {
+                const user = await window.authUtils.getCurrentUser();
+                const currentAuthState = user !== null && user.id !== undefined;
+                if (currentAuthState !== lastAuthState) {
+                    lastAuthState = currentAuthState;
+                    updateAccountSectionVisibility();
+                }
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
+

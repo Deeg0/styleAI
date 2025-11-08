@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Options - StyleAI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="auth-buttons"></div>
+                <h1><a href="/index.html">StyleAI</a></h1>
+                <a href="/settings.html" class="settings-header-btn" title="Settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </a>
+            </div>
+            <p>Display Options</p>
+        </header>
+
+        <div class="settings-section">
+            <div class="settings-card">
+                <h2>Show/Hide Sections</h2>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label>Result Sections</label>
+                        <span class="setting-description">Choose which sections to display in analysis results</span>
+                    </div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="displaySections" value="styleScore" id="displayStyleScore" checked>
+                            <span class="checkbox-label">Style Score</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="displaySections" value="clothingItems" id="displayClothingItems" checked>
+                            <span class="checkbox-label">Clothing Items</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="displaySections" value="recommendations" id="displayRecommendations" checked>
+                            <span class="checkbox-label">Recommendations</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="displaySections" value="colorMatch" id="displayColorMatch" checked>
+                            <span class="checkbox-label">Color Matching</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2>Theme</h2>
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <label for="themeToggle">Light / Dark Mode</label>
+                        <span class="setting-description">Switch between light and dark theme</span>
+                    </div>
+                    <div class="theme-toggle-container">
+                        <label class="theme-toggle">
+                            <input type="checkbox" id="themeToggle">
+                            <span class="theme-toggle-slider"></span>
+                            <span class="theme-toggle-label-dark">Dark</span>
+                            <span class="theme-toggle-label-light">Light</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <a href="/settings.html" class="back-btn">Back to Settings</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/about.html">About</a>
+                <a href="/privacy.html">Privacy Policy</a>
+                <a href="/terms.html">Terms of Service</a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 Diego Lomelin. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="auth-utils.js"></script>
+    <script src="preferences.js"></script>
+</body>
+</html>
+
