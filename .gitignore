@@ -1,0 +1,15 @@
+# Uploads directory
+uploads/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+*.log
+

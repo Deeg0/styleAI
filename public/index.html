@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Clothing Scanner - Gemini</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ClothAI</h1>
+            <p>Upload an image of clothing to get product name and price</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="imageInput" accept="image/*" hidden>
+                <div class="upload-content">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Click to upload or drag and drop</p>
+                    <span>PNG, JPG, GIF up to 10MB</span>
+                </div>
+            </div>
+            <button id="analyzeBtn" class="analyze-btn" disabled>Analyze Clothing</button>
+        </div>
+
+        <div class="preview-section" id="previewSection" style="display: none;">
+            <h3>Image Preview</h3>
+            <img id="previewImage" src="" alt="Preview">
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing image with AI...</p>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2>Analysis Results</h2>
+            <div class="result-card">
+                <div class="result-item">
+                    <span class="label">Product Name:</span>
+                    <span class="value" id="productName">-</span>
+                </div>
+                <div class="result-item highlight">
+                    <span class="label">Price:</span>
+                    <span class="value" id="price">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Brand:</span>
+                    <span class="value" id="brand">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Category:</span>
+                    <span class="value" id="category">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Color:</span>
+                    <span class="value" id="color">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="label">Description:</span>
+                    <span class="value" id="description">-</span>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="resetForm()">Analyze Another Item</button>
+        </div>
+
+        <div class="error" id="error" style="display: none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
